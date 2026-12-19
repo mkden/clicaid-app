@@ -402,7 +402,7 @@ $("#message3").html("<b>На номер "+tel+" отправленно СМС с
 
 
 $("#reg").click(function(){
- $("#reg").hide();
+ $("#reg").prop("disabled", true);
         var tel = $("#tel2").val();
 		//var city = window.localStorage.getItem("mycity");
 		var agedate = $("#agedate").val();
@@ -417,9 +417,11 @@ var otchestvo = $("#otchestvo").val();
 
 if(tel.length < 5){
 $('#message2').html('<b style="color:red">Некорректный телефон!</b>');
+$("#reg").prop("disabled", false);
 }	
 else if(age < 5){
 $('#message2').html('<b style="color:red">Некорректная дата рождения!</b>');
+$("#reg").prop("disabled", false);
 	}
 else{
             $.ajax({
@@ -435,7 +437,11 @@ $("#message3").html("<b>На номер "+tel+" отправленно СМС с
 				 else{
 					$("#message2").html("<b style='color:red'>Вы уже зарегистрированны!</b>");
                     }
-                }
+                },
+                error: function() {
+                    $("#message2").html("<b style='color:red'>Не удалось зарегистрироваться или отправить SMS. Попробуйте позже.</b>");
+                },
+                complete: function() { $("#reg").prop("disabled", false); }
             });
 			}
 			
