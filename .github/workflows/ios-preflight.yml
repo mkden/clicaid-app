@@ -220,3 +220,19 @@ jobs:
           echo "Embedded executables checked: $COUNT" >> "$GITHUB_STEP_SUMMARY"
           echo "Bundle ID: $BUNDLE_ID" >> "$GITHUB_STEP_SUMMARY"
           echo "Note: this archive is unsigned; Appflow must still export and sign its IPA." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Package unsigned IPA
+        if: matrix.os == 'macos-15'
+        run: |
+          mkdir -p ipa/Payload
+          cp -R Clicaid.xcarchive/Products/Applications/*.app ipa/Payload/
+          cd ipa
+          zip -qry ../clicaid-1.9.12-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA
+        if: matrix.os == 'macos-15'
+        uses: actions/upload-artifact@v4
+        with:
+          name: clicaid-1.9.12-unsigned-ipa
+          path: clicaid-1.9.12-unsigned.ipa
+          if-no-files-found: error

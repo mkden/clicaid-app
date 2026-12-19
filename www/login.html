@@ -415,16 +415,7 @@ var name = $("#name").val();
 var otchestvo = $("#otchestvo").val();	
 
 
-if(name.length < 3){
-$('#message2').html('<b style="color:red">Некорректное имя!</b>');
-}
-else if(familia.length < 5){
-$('#message2').html('<b style="color:red">Некорректное имя!</b>');
-	}
-else if(otchestvo.length < 5){
-$('#message2').html('<b style="color:red">Некорректное имя!</b>');
-	}
-else if(tel.length < 5){
+if(tel.length < 5){
 $('#message2').html('<b style="color:red">Некорректный телефон!</b>');
 }	
 else if(age < 5){

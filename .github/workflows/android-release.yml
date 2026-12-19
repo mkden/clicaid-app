@@ -3,7 +3,7 @@ name: Clicaid Android Signed Release
 on:
   workflow_dispatch:
   push:
-    branches: [android-release-1.9.11, main]
+    branches: [android-release-1.9.12, main]
     paths:
       - 'config.xml'
       - 'package.json'
@@ -72,7 +72,7 @@ jobs:
           "$SIGNER" verify --verbose --print-certs "$APK"
           "$AAPT" dump badging "$APK" | head -n 6
           "$AAPT" dump badging "$APK" | grep -q "name='mk.clicaid.app'"
-          "$AAPT" dump badging "$APK" | grep -q "versionName='1.9.11'"
+          "$AAPT" dump badging "$APK" | grep -q "versionName='1.9.12'"
           "$AAPT" dump permissions "$APK" | grep -q "android.permission.POST_NOTIFICATIONS"
           unzip -p "$APK" assets/www/js/index.js | grep -q 'oneSignal.initialize(APP_ID)'
           unzip -p "$APK" assets/www/js/index.js | grep -q 'oneSignal.login(String(userId))'
@@ -90,16 +90,16 @@ jobs:
             echo "::warning::Could not download old APK to compare signing certificate"
           fi
           mkdir -p out
-          cp "$APK" out/clicaid-1.9.11.apk
-          sha256sum out/clicaid-1.9.11.apk
-          echo "### Android APK 1.9.11 signed and validated" >> "$GITHUB_STEP_SUMMARY"
+          cp "$APK" out/clicaid-1.9.12.apk
+          sha256sum out/clicaid-1.9.12.apk
+          echo "### Android APK 1.9.12 signed and validated" >> "$GITHUB_STEP_SUMMARY"
           echo "Package: mk.clicaid.app" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: clicaid-1.9.11-signed-apk
-          path: out/clicaid-1.9.11.apk
+          name: clicaid-1.9.12-signed-apk
+          path: out/clicaid-1.9.12.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -110,12 +110,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG="v1.9.11"
-          APK="out/clicaid-1.9.11.apk"
+          TAG="v1.9.12"
+          APK="out/clicaid-1.9.12.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
           else
             gh release create "$TAG" "$APK" \
-              --title "Clicaid Prozakon Android 1.9.11" \
+              --title "Clicaid Prozakon Android 1.9.12" \
               --notes "Signed Android APK from verified main. Includes push and navigation fixes."
           fi
